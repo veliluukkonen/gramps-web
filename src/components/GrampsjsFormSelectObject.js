@@ -113,8 +113,10 @@ class GrampsjsFormSelectObject extends GrampsjsAppStateMixin(LitElement) {
           <grampsjs-search-result-list
             selectable
             wrap
-            ?compact="${['source', 'person'].includes(this.objectType)}"
-            ?oneline="${this.objectType === 'person'}"
+            ?compact="${['source', 'person', 'place'].includes(
+              this.objectType
+            )}"
+            ?oneline="${['person', 'place'].includes(this.objectType)}"
             .data="${this.data}"
             .appState="${this.appState}"
             @search-result:clicked="${this._handleSelected}"
@@ -214,8 +216,8 @@ class GrampsjsFormSelectObject extends GrampsjsAppStateMixin(LitElement) {
           )}&profile=all&page=1&pagesize=20`
     }
     // sources are picked from an alphabetical list, so fetch all of them;
-    // persons are shown one per line, so a common surname fits more hits
-    const pagesizes = {source: 1000, person: 200}
+    // persons and places are shown one per line, so more hits fit
+    const pagesizes = {source: 1000, person: 200, place: 200}
     const pagesize = pagesizes[this.objectType] || 20
     let url = `/api/search/?locale=${
       this.appState.i18n.lang || 'en'
