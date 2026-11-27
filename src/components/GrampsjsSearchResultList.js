@@ -68,6 +68,18 @@ export class GrampsjsSearchResultList extends GrampsjsAppStateMixin(
           line-height: 1.3;
         }
 
+        mwc-list.compact.oneline mwc-list-item span.compact-text {
+          display: block;
+          white-space: nowrap;
+          text-overflow: ellipsis;
+        }
+
+        mwc-list.compact .compact-detail {
+          color: var(--grampsjs-body-font-color-50);
+          font-size: 13px;
+          margin-left: 0.5em;
+        }
+
         mwc-list.compact .compact-id {
           color: var(--grampsjs-body-font-color-50);
           font-size: 12px;
@@ -103,6 +115,7 @@ export class GrampsjsSearchResultList extends GrampsjsAppStateMixin(
       large: {type: Boolean},
       wrap: {type: Boolean},
       compact: {type: Boolean},
+      oneline: {type: Boolean},
     }
   }
 
@@ -121,6 +134,7 @@ export class GrampsjsSearchResultList extends GrampsjsAppStateMixin(
     this.large = false
     this.wrap = false
     this.compact = false
+    this.oneline = false
   }
 
   render() {
@@ -135,6 +149,7 @@ export class GrampsjsSearchResultList extends GrampsjsAppStateMixin(
           large: this.large,
           wrap: this.wrap && !this.compact,
           compact: this.compact,
+          oneline: this.compact && this.oneline,
         })}"
       >
         ${this.data.length === 0 && this.textEmpty
@@ -202,12 +217,28 @@ export class GrampsjsSearchResultList extends GrampsjsAppStateMixin(
         @keydown="${this._handleKeyDown}"
       >
         <span class="compact-text"
-          >${desc || this._renderSecondary(obj)}<span class="compact-id"
+          >${desc || this._renderSecondary(obj)}${this._renderCompactDetail(
+            obj,
+            desc
+          )}<span class="compact-id"
             >${obj.object?.gramps_id || ''}</span
           ></span
         >
       </mwc-list-item>
     `
+  }
+
+  _renderCompactDetail(obj, desc) {
+    if (!this.oneline || !desc) {
+      return ''
+    }
+    const detail = objectDetail(
+      obj.object_type,
+      obj.object,
+      this.appState.i18n.strings
+    )
+    const text = typeof detail === 'string' ? detail.trim() : ''
+    return text ? html`<span class="compact-detail">${text}</span>` : ''
   }
 
   renderLoading() {
