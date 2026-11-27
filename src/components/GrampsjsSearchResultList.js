@@ -220,9 +220,7 @@ export class GrampsjsSearchResultList extends GrampsjsAppStateMixin(
           >${desc || this._renderSecondary(obj)}${this._renderCompactDetail(
             obj,
             desc
-          )}<span class="compact-id"
-            >${obj.object?.gramps_id || ''}</span
-          ></span
+          )}<span class="compact-id">${obj.object?.gramps_id || ''}</span></span
         >
       </mwc-list-item>
     `
