@@ -838,6 +838,28 @@ export function stripHtml(input) {
   return doc.body.textContent || ''
 }
 
+const commonEventTypes = [
+  'Birth',
+  'Baptism',
+  'Marriage',
+  'Death',
+  'Burial',
+  'Residence',
+]
+
+// Sort event type options ({type, label}): the most common ones first in a
+// fixed order, the rest alphabetically by the label shown to the user
+export function sortEventTypes(options, lang = 'en') {
+  const rank = ({type}) => {
+    const i = commonEventTypes.indexOf(type)
+    return i === -1 ? commonEventTypes.length : i
+  }
+  const locale = lang.replace('_', '-')
+  return [...options].sort(
+    (a, b) => rank(a) - rank(b) || a.label.localeCompare(b.label, locale)
+  )
+}
+
 export const chartNameDisplayFormat = {
   surnameThenGiven: 'Surname First',
   givenThenSurname: 'Given Name First',

@@ -1,5 +1,6 @@
 import {describe, it, expect} from 'vitest'
 import {
+  sortEventTypes,
   translate,
   personTitleFromProfile,
   personDisplayName,
@@ -240,5 +241,38 @@ describe('makeHandle', () => {
 
   it('returns unique values', () => {
     expect(makeHandle()).to.not.equal(makeHandle())
+  })
+})
+
+describe('sortEventTypes', () => {
+  it('puts common types first and sorts the rest by label', () => {
+    const labels = {
+      Adopted: 'Adoptoitu',
+      'Adult Christening': 'Äitiyskaste',
+      Residence: 'Asuinpaikka',
+      Occupation: 'Ammatti',
+      Burial: 'Hautaus',
+      Death: 'Kuolema',
+      Probate: 'Testamentti',
+      Marriage: 'Avioliitto',
+      Baptism: 'Kaste',
+      Birth: 'Syntymä',
+    }
+    const options = Object.entries(labels).map(([type, label]) => ({
+      type,
+      label,
+    }))
+    expect(sortEventTypes(options, 'fi').map(o => o.label)).toEqual([
+      'Syntymä',
+      'Kaste',
+      'Avioliitto',
+      'Kuolema',
+      'Hautaus',
+      'Asuinpaikka',
+      'Adoptoitu',
+      'Ammatti',
+      'Testamentti',
+      'Äitiyskaste',
+    ])
   })
 })

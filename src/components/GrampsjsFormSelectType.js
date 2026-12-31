@@ -7,6 +7,7 @@ import '@material/web/select/filled-select.js'
 import '@material/web/select/select-option.js'
 import '@material/web/textfield/filled-text-field.js'
 import {sharedStyles} from '../SharedStyles.js'
+import {sortEventTypes} from '../util.js'
 import {GrampsjsAppStateMixin} from '../mixins/GrampsjsAppStateMixin.js'
 
 class GrampsjsFormSelectType extends GrampsjsAppStateMixin(LitElement) {
@@ -131,12 +132,10 @@ class GrampsjsFormSelectType extends GrampsjsAppStateMixin(LitElement) {
               <md-select-option value="">
                 <div slot="headline"></div>
               </md-select-option>
-              ${this.getTypes().map(
-                (obj, i) => html`
-                  <md-select-option
-                    value="${this.getTypes(this.valueNonLocal)[i]}"
-                  >
-                    <div slot="headline">${this._(obj)}</div>
+              ${this.#getOptions().map(
+                ({value, label}) => html`
+                  <md-select-option value="${value}">
+                    <div slot="headline">${label}</div>
                   </md-select-option>
                 `
               )}
@@ -172,6 +171,18 @@ class GrampsjsFormSelectType extends GrampsjsAppStateMixin(LitElement) {
           : this._('Add custom type')}
       </md-text-button>
     `
+  }
+
+  #getOptions() {
+    const values = this.getTypes(this.valueNonLocal)
+    const options = this.getTypes().map((type, i) => ({
+      type,
+      value: values[i],
+      label: this._(type),
+    }))
+    return this.typeName === 'event_types'
+      ? sortEventTypes(options, this.appState.i18n?.lang || 'en')
+      : options
   }
 
   getTypes(nonLocal = true) {
