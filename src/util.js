@@ -22,6 +22,19 @@ export const emptyDate = {
   sortval: 0,
 }
 
+// Objects saved without a date have `{}`, and Gramps itself stores an empty
+// date as "text only" without text. Both are edited as a regular empty date.
+export function normalizeEmptyDate(date) {
+  const hasDateval = Array.isArray(date?.dateval) && date.dateval.length > 0
+  if (hasDateval) {
+    return date
+  }
+  if (date?.modifier === 6 && date.text) {
+    return {...date, dateval: [...emptyDate.dateval]}
+  }
+  return {...emptyDate, dateval: [...emptyDate.dateval]}
+}
+
 export function translate(strings, s) {
   if (s === undefined) {
     return ''

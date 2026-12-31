@@ -8,7 +8,12 @@ import '@material/mwc-select'
 import '@material/mwc-list/mwc-list-item'
 
 import {sharedStyles} from '../SharedStyles.js'
-import {getSortval, dateIsEmpty, emptyDate} from '../util.js'
+import {
+  getSortval,
+  dateIsEmpty,
+  emptyDate,
+  normalizeEmptyDate,
+} from '../util.js'
 import {GrampsjsAppStateMixin} from '../mixins/GrampsjsAppStateMixin.js'
 
 const modifiers = {
@@ -79,6 +84,12 @@ class GrampsjsFormSelectDate extends GrampsjsAppStateMixin(LitElement) {
     super()
     this.data = dataDefault
     this.disabled = false
+  }
+
+  willUpdate(changed) {
+    if (changed.has('data')) {
+      this.data = normalizeEmptyDate(this.data)
+    }
   }
 
   render() {
