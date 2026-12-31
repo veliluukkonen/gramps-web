@@ -72,6 +72,7 @@ export class GrampsjsViewNewObject extends GrampsjsView {
           'grampsjs-form-object-list',
           'grampsjs-form-select-object',
           'grampsjs-form-select-object-list',
+          'grampsjs-form-select-place',
           'grampsjs-form-select-citations',
           'grampsjs-form-select-date',
           'grampsjs-form-string',

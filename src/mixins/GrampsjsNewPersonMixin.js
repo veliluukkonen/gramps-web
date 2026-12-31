@@ -2,7 +2,7 @@ import {html} from 'lit'
 
 import {makeHandle, dateIsEmpty, emptyDate, fireEvent} from '../util.js'
 
-import '../components/GrampsjsFormSelectObjectList.js'
+import '../components/GrampsjsFormSelectPlace.js'
 import '../components/GrampsjsFormSelectDate.js'
 import '../components/GrampsjsFormName.js'
 import '../components/GrampsjsFormPrivate.js'
@@ -62,11 +62,10 @@ export const GrampsjsNewPersonMixin = superClass =>
 
         <h4 class="label">${this._('Birth Place')}</h4>
 
-        <grampsjs-form-select-object-list
+        <grampsjs-form-select-place
           id="birth-place"
-          objectType="place"
           .appState="${this.appState}"
-        ></grampsjs-form-select-object-list>
+        ></grampsjs-form-select-place>
 
         <h4 class="label">${this._('Death Date')}</h4>
 
@@ -80,11 +79,10 @@ export const GrampsjsNewPersonMixin = superClass =>
 
         <h4 class="label">${this._('Death Place')}</h4>
 
-        <grampsjs-form-select-object-list
+        <grampsjs-form-select-place
           id="death-place"
-          objectType="place"
           .appState="${this.appState}"
-        ></grampsjs-form-select-object-list>
+        ></grampsjs-form-select-place>
 
         ${this._renderCitationForm()}
 

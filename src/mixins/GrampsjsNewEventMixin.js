@@ -3,7 +3,7 @@ import {html} from 'lit'
 import '@material/mwc-textfield'
 
 import '../components/GrampsjsFormSelectDate.js'
-import '../components/GrampsjsFormSelectObjectList.js'
+import '../components/GrampsjsFormSelectPlace.js'
 import '../components/GrampsjsFormSelectType.js'
 import '../components/GrampsjsFormPrivate.js'
 
@@ -41,12 +41,11 @@ export const GrampsjsNewEventMixin = superClass =>
         </p>
 
         <h4 class="label">${this._('Place')}</h4>
-        <grampsjs-form-select-object-list
+        <grampsjs-form-select-place
           fixedMenuPosition
           id="place"
-          objectType="place"
           .appState="${this.appState}"
-        ></grampsjs-form-select-object-list>
+        ></grampsjs-form-select-place>
 
         ${this._renderCitationForm()}
 

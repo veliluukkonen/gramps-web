@@ -5,7 +5,7 @@ Form for adding a new event reference
 import {html} from 'lit'
 
 import './GrampsjsFormSelectDate.js'
-import './GrampsjsFormSelectObjectList.js'
+import './GrampsjsFormSelectPlace.js'
 
 import {GrampsjsObjectForm} from './GrampsjsObjectForm.js'
 
@@ -37,10 +37,9 @@ class GrampsjsFormEditEventDetails extends GrampsjsObjectForm {
       </p>
       <h4 class="label">${this._('Place')}</h4>
       <p>
-        <grampsjs-form-select-object-list
+        <grampsjs-form-select-place
           fixedMenuPosition
           style="min-height: 300px;"
-          objectType="place"
           .appState="${this.appState}"
           id="place"
           label="${this._('Select')}"
@@ -54,7 +53,7 @@ class GrampsjsFormEditEventDetails extends GrampsjsObjectForm {
               ]
             : []}"
           class="edit"
-        ></grampsjs-form-select-object-list>
+        ></grampsjs-form-select-place>
       </p>
     `
   }
