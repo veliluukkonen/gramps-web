@@ -6,18 +6,14 @@ the parent form receives formdata:changed from the element "<id>-list".
 */
 
 import {html, css, LitElement} from 'lit'
-import {mdiPlus} from '@mdi/js'
 
-import '@material/web/button/filled-button.js'
-import '@material/web/button/outlined-button.js'
-import '@material/web/button/text-button.js'
+import '@material/mwc-button'
 import '@material/web/textfield/filled-text-field.js'
 
 import {sharedStyles} from '../SharedStyles.js'
 import {GrampsjsAppStateMixin} from '../mixins/GrampsjsAppStateMixin.js'
 import './GrampsjsFormSelectObjectList.js'
 import './GrampsjsFormSelectType.js'
-import './GrampsjsIcon.js'
 
 class GrampsjsFormSelectPlace extends GrampsjsAppStateMixin(LitElement) {
   static get styles() {
@@ -77,7 +73,6 @@ class GrampsjsFormSelectPlace extends GrampsjsAppStateMixin(LitElement) {
 
   render() {
     return html`
-      ${this._renderNewPlace()}
       <grampsjs-form-select-object-list
         ?fixedMenuPosition="${this.fixedMenuPosition}"
         id="${this.id}"
@@ -87,6 +82,7 @@ class GrampsjsFormSelectPlace extends GrampsjsAppStateMixin(LitElement) {
         .objectsInitial="${this.objectsInitial}"
         .appState="${this.appState}"
       ></grampsjs-form-select-object-list>
+      ${this._renderNewPlace()}
     `
   }
 
@@ -97,10 +93,12 @@ class GrampsjsFormSelectPlace extends GrampsjsAppStateMixin(LitElement) {
     if (!this._open) {
       return html`
         <p>
-          <md-outlined-button type="button" @click="${this._handleOpen}">
-            <grampsjs-icon slot="icon" path="${mdiPlus}"></grampsjs-icon>
-            ${this._('Create a new place')}
-          </md-outlined-button>
+          <mwc-button
+            outlined
+            icon="add"
+            label="${this._('Create a new place')}"
+            @click="${this._handleOpen}"
+          ></mwc-button>
         </p>
       `
     }
@@ -136,18 +134,17 @@ class GrampsjsFormSelectPlace extends GrampsjsAppStateMixin(LitElement) {
           ? html`<p class="error" role="alert">${this._error}</p>`
           : ''}
         <p class="right">
-          <md-text-button
-            type="button"
+          <mwc-button
+            label="${this._('Cancel')}"
             ?disabled="${this._busy}"
             @click="${this._close}"
-            >${this._('Cancel')}</md-text-button
-          >
-          <md-filled-button
-            type="button"
+          ></mwc-button>
+          <mwc-button
+            raised
+            label="${this._('Create place')}"
             ?disabled="${this._busy}"
             @click="${this._create}"
-            >${this._('Create place')}</md-filled-button
-          >
+          ></mwc-button>
         </p>
       </div>
     `
